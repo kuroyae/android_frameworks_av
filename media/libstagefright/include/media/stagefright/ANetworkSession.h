@@ -122,7 +122,8 @@ private:
             const sp<AMessage> &notify,
             int32_t *sessionID);
 
-    void threadLoop();
+    // Only NetworkThread, in the same library, calls this.
+    __attribute__((visibility("hidden"))) void threadLoop();
     void interrupt();
 
     static status_t MakeSocketNonBlocking(int s);
